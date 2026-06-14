@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FAQ — Ludo Titans</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --red: #FF1F3D;
+  --red-light: #FF6B7A;
+  --blue: #1F6BFF;
+  --blue-light: #6BA3FF;
+  --yellow: #FFD600;
+  --yellow-dark: #CC9900;
+  --green: #00E676;
+  --bg: #0D1628;
+  --bg2: #091222;
+  --bg3: #0C1A2E;
+  --text: #FFFFFF;
+  --text2: #B0B0C8;
+  --text3: #6B6B88;
+  --border: rgba(255,255,255,0.1);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(180deg, #0D1628 0%, #080F1E 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── HEADER ── */
+.faq-header {
+  padding: 28px 20px 24px;
+  text-align: center;
+  border-bottom: 1px solid rgba(45,126,248,0.15);
+  background:
+    radial-gradient(ellipse at top center, rgba(45,126,248,0.18) 0%, transparent 60%);
+}
+.faq-logo {
+  font-family: var(--font-display);
+  font-size: 32px;
+  letter-spacing: 3px;
+  color: var(--yellow);
+}
+.faq-logo span { color: #fff; }
+.faq-header h1 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+  color: var(--text);
+}
+.faq-header p {
+  font-size: 13px;
+  color: var(--text3);
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+/* ── CONTAINER ── */
+.faq-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+/* ── CATEGORY SECTION ── */
+.faq-section-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: var(--yellow);
+  margin: 28px 0 12px;
+  padding-left: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.faq-section-title:first-of-type { margin-top: 0; }
+
+/* ── FAQ ITEM (accordion) ── */
+.faq-item {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.faq-item:has(.faq-toggle:checked) {
+  border-color: rgba(255,214,0,0.3);
+}
+
+.faq-toggle { display: none; }
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  user-select: none;
+}
+.faq-question:active { background: rgba(255,255,255,0.03); }
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: rgba(45,126,248,0.12);
+  border: 1px solid rgba(45,126,248,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--blue-light);
+  transition: transform 0.25s, background 0.25s, color 0.25s;
+}
+.faq-toggle:checked ~ .faq-question .faq-icon {
+  transform: rotate(45deg);
+  background: rgba(255,214,0,0.15);
+  border-color: rgba(255,214,0,0.35);
+  color: var(--yellow);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.faq-toggle:checked ~ .faq-answer {
+  max-height: 600px;
+}
+.faq-answer-inner {
+  padding: 0 18px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text2);
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.faq-answer-inner b { color: var(--text); }
+.faq-answer-inner ul { padding-left: 18px; margin-top: 6px; }
+.faq-answer-inner li { margin-bottom: 4px; }
+
+/* ── HIGHLIGHT BOXES ── */
+.faq-note {
+  background: rgba(255,214,0,0.06);
+  border: 1px solid rgba(255,214,0,0.2);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--yellow);
+}
+.faq-warn {
+  background: rgba(255,31,61,0.07);
+  border: 1px solid rgba(255,31,61,0.2);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--red-light);
+}
+
+/* ── CONTACT FOOTER ── */
+.faq-footer {
+  margin-top: 36px;
+  background: linear-gradient(135deg, #0A1A3E, #0D2158);
+  border: 1.5px solid rgba(45,126,248,0.3);
+  border-radius: var(--radius);
+  padding: 22px;
+  text-align: center;
+}
+.faq-footer h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: var(--yellow);
+  margin-bottom: 6px;
+}
+.faq-footer p {
+  font-size: 13px;
+  color: var(--text2);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.faq-footer .small {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="faq-header">
+  <div class="faq-logo">LUDO <span>TITANS</span></div>
+  <h1>FAQ</h1>
+  <p>Everything you need to know before you play</p>
+</div>
+
+<div class="faq-container">
+
+  <!-- GETTING STARTED -->
+  <div class="faq-section-title">🎲 Getting Started</div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q1" class="faq-toggle"/>
+    <label for="q1" class="faq-question">
+      How do I create an account?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Open the app, tap <b>Sign Up</b>, and fill in your full name, phone number, email, and a password (minimum 6 characters). If a friend gave you a referral code, enter it during signup to get a bonus on your first deposit.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q2" class="faq-toggle"/>
+    <label for="q2" class="faq-question">
+      What is my Player ID and where do I find it?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Your Player ID is a unique code assigned to your account. You can find it on your <b>Profile</b> page and in the <b>Deposit</b> section of your wallet. You'll need to share this ID with admin when depositing, and friends can use it to send you money via Transfer.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q3" class="faq-toggle"/>
+    <label for="q3" class="faq-question">
+      Do I need the Ludo King app to play?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Yes. All matches are played inside the official <b>Ludo King</b> app using a private room. Make sure Ludo King is installed before joining a match, and that your Ludo King username matches the name registered on Ludo Titans.
+      </div>
+    </div>
+  </div>
+
+  <!-- MATCHES & GAMEPLAY -->
+  <div class="faq-section-title">🏆 Matches & Gameplay</div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q4" class="faq-toggle"/>
+    <label for="q4" class="faq-question">
+      How do I join a match?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Go to <b>Matches</b>, pick an open match with an available slot, and tap <b>Join</b>. The entry fee will be deducted from your wallet balance immediately, and you'll be added as a player.
+        <div class="faq-note">💡 Make sure you have enough balance — deposits can take a few minutes to process.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q5" class="faq-toggle"/>
+    <label for="q5" class="faq-question">
+      How do I get the Room ID / Join Code?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        The Room ID is usually shared <b>2–3 minutes before</b> the match starts. Once available, it will appear on the match's detail page under "Room Info." Open Ludo King, create or join a private room with that exact code, and wait for your opponent.
+        <div class="faq-warn">⚠️ Never share your Room ID with anyone outside the match — doing so can result in a permanent account ban.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q6" class="faq-toggle"/>
+    <label for="q6" class="faq-question">
+      What happens if I don't join on time?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        If you don't join the room within the given time after the Room ID is shared, the match will proceed without you and your opponent may be awarded the win automatically. <b>No refunds</b> are given in this case, so be ready before the match starts.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q7" class="faq-toggle"/>
+    <label for="q7" class="faq-question">
+      How do I claim my prize after winning?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        After the match ends, open the match from <b>My Matches</b> and tap <b>Upload Proof of Win</b>. Upload a clear screenshot showing the final result/scoreboard from Ludo King. Admin will review it and credit your prize to your wallet.
+        <ul>
+          <li>Results are usually verified within <b>24 minutes</b> of submission</li>
+          <li>Submitting fake or unrelated screenshots may lead to a permanent ban</li>
+          <li>If you don't receive your prize after submitting proof, contact support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q8" class="faq-toggle"/>
+    <label for="q8" class="faq-question">
+      Can I team up with another player in a match?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        No. Teaming up, colluding, or any kind of match-fixing between players is strictly prohibited. Players caught doing this will be removed from the match and their accounts will be <b>permanently blocked</b>.
+      </div>
+    </div>
+  </div>
+
+  <!-- WALLET & PAYMENTS -->
+  <div class="faq-section-title">💰 Wallet & Payments</div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q9" class="faq-toggle"/>
+    <label for="q9" class="faq-question">
+      How do I deposit money into my wallet?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Go to <b>Wallet → Deposit</b>. You'll see your Player ID and a list of contact channels (WhatsApp, Telegram, Facebook). Contact admin through any of these, tell them your Player ID and the amount you want to deposit, and send the money to admin's account. Your balance will be updated shortly after admin confirms the payment.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q10" class="faq-toggle"/>
+    <label for="q10" class="faq-question">
+      How do I withdraw my winnings?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Go to <b>Wallet → Withdraw</b>, select your preferred payment method, enter your account/phone number and the amount you'd like to withdraw. Review the preview (amount, fee, and amount you'll receive) before submitting. Your request will then be processed by admin.
+        <div class="faq-note">💡 Each withdrawal method has its own minimum/maximum limits and a flat fee — these are shown when you select the method.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q11" class="faq-toggle"/>
+    <label for="q11" class="faq-question">
+      How long do withdrawals take?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Withdrawal requests are reviewed and processed by admin. You can track the status (Pending / Paid / Rejected) in <b>Wallet → Withdrawal History</b>. Our service runs <b>24 hours a day</b>, so most requests are handled promptly.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q12" class="faq-toggle"/>
+    <label for="q12" class="faq-question">
+      Can I send money to another player?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Yes. Go to <b>Wallet → Transfer</b>, enter the receiver's <b>Player ID</b>, the amount, and an optional note, then tap Send. The amount is instantly deducted from your balance and credited to the receiver, who will also get a notification.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q13" class="faq-toggle"/>
+    <label for="q13" class="faq-question">
+      What happens if a match is cancelled?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        If a match is cancelled by admin (for example, due to a technical issue), your entry fee is automatically <b>refunded</b> to your wallet balance. You can see this reflected in your transaction history.
+      </div>
+    </div>
+  </div>
+
+  <!-- REFERRALS -->
+  <div class="faq-section-title">🎁 Referrals & Rewards</div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q14" class="faq-toggle"/>
+    <label for="q14" class="faq-question">
+      How does the referral program work?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Every account has a unique referral code, found on your <b>Refer</b> page. Share it with friends — when they sign up using your code, they get an instant bonus, and you earn a bonus too. You'll also continue earning a percentage of their future deposits.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q15" class="faq-toggle"/>
+    <label for="q15" class="faq-question">
+      Where can I see my referral earnings and ranking?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Open the <b>Refer</b> page to see your total referrals and earnings. Tap <b>View Leaderboard</b> to see how you rank against other top referrers.
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT & SAFETY -->
+  <div class="faq-section-title">🛡️ Account & Safety</div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q16" class="faq-toggle"/>
+    <label for="q16" class="faq-question">
+      Is my money and data safe?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Yes. All deposits and withdrawals are handled through secure, encrypted channels, and your account data is protected. We recommend never sharing your password, Room IDs, or OTPs with anyone — including people claiming to be admin.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q17" class="faq-toggle"/>
+    <label for="q17" class="faq-question">
+      What can get my account banned?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        <ul>
+          <li>Sharing your Room ID with people outside the match</li>
+          <li>Teaming up or colluding with other players</li>
+          <li>Uploading fake, edited, or unrelated proof screenshots</li>
+          <li>Using a Ludo King name that doesn't match your registered name</li>
+        </ul>
+        <div class="faq-warn">⚠️ These actions result in a permanent ban with no appeal.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <input type="checkbox" id="q18" class="faq-toggle"/>
+    <label for="q18" class="faq-question">
+      I forgot my password. What do I do?
+      <span class="faq-icon">+</span>
+    </label>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Contact admin through any of the support channels on your Profile page with your registered email/phone, and they'll help you regain access to your account.
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="faq-footer">
+    <h3>Still Need Help?</h3>
+    <p>Our support team is available 24/7</p>
+    <p>Reach us via WhatsApp, Telegram, or Facebook from the Contact Admin section in your Profile.</p>
+    <div class="small">Ludo Titans · Play · Compete · Win</div>
+  </div>
+
+</div>
+
+</body>
+</html>
